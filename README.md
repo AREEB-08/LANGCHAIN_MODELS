@@ -61,7 +61,7 @@ model = ChatOpenAI(
 | 5 | [`5.RAG`](5.RAG) | Retrieval-Augmented Generation basics | `TextLoader`, Chroma & FAISS, HuggingFace embeddings, similarity search, **MMR** retrievers |
 | 7 | [`7.TOOLS`](7.TOOLS) | Tool calling | `@tool`, tool schemas, `bind_tools`, manual tool-call loop |
 | 8 | [`8.LangGraph`](8.LangGraph) | Stateful agent graphs | `StateGraph`, conditional edges, checkpointers, subgraphs, `ToolNode`, memory |
-| 9 | `9.langsmith-masterclass` | Observability & tracing | LangSmith tracing for chains, RAG, agents and graphs *(external course repo)* |
+| 9 | [`9.langsmith-masterclass`](9.langsmith-masterclass) | Observability & tracing | LangSmith tracing for chains, PDF RAG (v1–v4), a ReAct agent and LangGraph *(based on the CampusX course)* |
 | 10 | [`10.BLOG_WRITING_AGENT`](10.BLOG_WRITING_AGENT) | Orchestrator–worker agent | Structured output planning, `Send` API fan-out, reducers. 🚧 *In progress* |
 | 11 | [`11.CRAG`](11.CRAG) | **Corrective RAG** | LLM-graded retrieval, knowledge refinement, web-search fallback |
 
@@ -205,6 +205,7 @@ cp .env.example .env
 | `OPENAI_API_KEY` | `1.LLMs` |
 | `TAVILY_API_KEY` | `11.CRAG` web search |
 | `ALPHAVANTAGE_API_KEY` | Stock price tool in `18.langgraph_tools` |
+| `WEATHERSTACK_API_KEY` | Weather tool in `9.langsmith-masterclass/4_agent.py` |
 | `LANGCHAIN_API_KEY` | *(optional)* LangSmith tracing |
 
 ### 5. (Optional) Start PostgreSQL for persistent memory
