@@ -1,8 +1,15 @@
 # LangChain Core
 langchain
 langchain-core
+langchain-community
+langchain-text-splitters
 
-# OpenAI Integration
+# LangGraph (agents, memory, persistence)
+langgraph
+langgraph-checkpoint-postgres
+psycopg[binary]
+
+# OpenAI / OpenRouter Integration
 langchain-openai
 openai
 
@@ -13,13 +20,30 @@ langchain-anthropic
 langchain-google-genai
 google-generativeai
 
-# Hugging Face Integration
+# Hugging Face Integration (embeddings)
 langchain-huggingface
 transformers
 huggingface-hub
+sentence-transformers
 
-# Environment Variable Management
+# Vector Stores
+langchain-chroma
+chromadb
+faiss-cpu
+
+# Loaders & Tools
+pymupdf
+youtube-transcript-api
+tavily-python
+duckduckgo-search
+requests
+
+# Data Models & Environment Variable Management
+pydantic
 python-dotenv
+
+# Notebooks
+jupyter
 
 # Machine Learning Utilities
 numpy
