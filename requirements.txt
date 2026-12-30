@@ -42,8 +42,10 @@ requests
 pydantic
 python-dotenv
 
-# Notebooks
+# Notebooks & Apps
 jupyter
+streamlit
+deep-translator
 
 # Machine Learning Utilities
 numpy

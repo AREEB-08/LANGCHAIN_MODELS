@@ -59,13 +59,12 @@ model = ChatOpenAI(
 | 3 | [`3.EMBEDDING_MODEL`](3.EMBEDDING_MODEL) | Embedding models | 🚧 *Work in progress* |
 | 4 | [`4.LLM_CHAINS`](4.LLM_CHAINS) | Composing chains | `LLMChain`, `RunnableSequence`, parallel chains, `RunnableBranch` |
 | 5 | [`5.RAG`](5.RAG) | Retrieval-Augmented Generation basics | `TextLoader`, Chroma & FAISS, HuggingFace embeddings, similarity search, **MMR** retrievers |
+| 6 | [`6.YOUTUBE_CHATBOT`](6.YOUTUBE_CHATBOT) | Chat with any YouTube video | Transcript loading, translation, FAISS + MMR retrieval, Streamlit app deployed on Hugging Face ([live demo](https://huggingface.co/spaces/AREEB-08/youtube_video_analyzer)) |
 | 7 | [`7.TOOLS`](7.TOOLS) | Tool calling | `@tool`, tool schemas, `bind_tools`, manual tool-call loop |
 | 8 | [`8.LangGraph`](8.LangGraph) | Stateful agent graphs | `StateGraph`, conditional edges, checkpointers, subgraphs, `ToolNode`, memory |
 | 9 | [`9.langsmith-masterclass`](9.langsmith-masterclass) | Observability & tracing | LangSmith tracing for chains, PDF RAG (v1–v4), a ReAct agent and LangGraph *(based on the CampusX course)* |
 | 10 | [`10.BLOG_WRITING_AGENT`](10.BLOG_WRITING_AGENT) | Orchestrator–worker agent | Structured output planning, `Send` API fan-out, reducers. 🚧 *In progress* |
 | 11 | [`11.CRAG`](11.CRAG) | **Corrective RAG** | LLM-graded retrieval, knowledge refinement, web-search fallback |
-
-> Module 6 (YouTube chatbot) is kept locally and not published in this repo.
 
 ### 🔀 Inside `8.LangGraph`
 
@@ -107,7 +106,29 @@ flowchart LR
 - **Refinement:** splits context into sentences and keeps only those an LLM judge marks relevant
 - **Fallback:** Tavily search results become documents for the same refine → generate path
 
-### 2. Tweet Generator with Self-Critique: [`8.LangGraph/8.langgraph_tweet_gen`](8.LangGraph/8.langgraph_tweet_gen)
+### 2. YouTube Video Analyzer, live on Hugging Face: [`6.YOUTUBE_CHATBOT`](6.YOUTUBE_CHATBOT)
+
+[![Live Demo](https://img.shields.io/badge/🤗_Live_Demo-Hugging_Face_Spaces-FFD21E?style=for-the-badge)](https://huggingface.co/spaces/AREEB-08/youtube_video_analyzer)
+
+Paste a YouTube link, pick one of the video's subtitle languages, and ask questions about it. Answers come
+**only from the video's transcript**, even when the video isn't in English.
+
+```mermaid
+flowchart LR
+    U([🔗 YouTube URL]) --> T[Fetch transcript<br/>in chosen language]
+    T --> C[Chunk<br/>800 / 150]
+    C --> TR[Translate chunks<br/>to English]
+    TR --> V[(FAISS<br/>multilingual-e5-base)]
+    Q([❓ Question]) --> M[MMR retriever]
+    V --> M
+    M --> L[LLM via OpenRouter]
+    L --> A([✅ Answer])
+```
+
+- **Notebook** (`1.ipynb`): the step-by-step prototype, from transcript to chunks, FAISS, MMR retrieval, prompt and answer
+- **App** (`STREAMLIT_UI/`): Streamlit UI with a subtitle-language picker, streaming transcript view and a reset button, packaged with Docker for Hugging Face Spaces
+
+### 3. Tweet Generator with Self-Critique: [`8.LangGraph/8.langgraph_tweet_gen`](8.LangGraph/8.langgraph_tweet_gen)
 
 An **evaluator–optimizer** agent loop. One LLM writes, a "ruthless critic" LLM grades with structured output,
 and an optimizer rewrites the tweet until it's approved or the iteration limit is reached.
@@ -121,7 +142,7 @@ flowchart LR
     O --> E
 ```
 
-### 3. Tool-Using Agent: [`8.LangGraph/18.langgraph_tools`](8.LangGraph/18.langgraph_tools)
+### 4. Tool-Using Agent: [`8.LangGraph/18.langgraph_tools`](8.LangGraph/18.langgraph_tools)
 
 A ReAct-style chatbot that decides when to call tools, using `ToolNode` and `tools_condition`:
 
@@ -130,7 +151,7 @@ A ReAct-style chatbot that decides when to call tools, using `ToolNode` and `too
 - 📈 **Stock price** lookup via the Alpha Vantage API
 - 📊 Runs traced in **LangSmith**
 
-### 4. Blog Writing Agent (🚧 in progress): [`10.BLOG_WRITING_AGENT`](10.BLOG_WRITING_AGENT)
+### 5. Blog Writing Agent (🚧 in progress): [`10.BLOG_WRITING_AGENT`](10.BLOG_WRITING_AGENT)
 
 An **orchestrator–worker** design. An orchestrator plans 5–7 sections as a Pydantic `Plan`, the `Send` API fans
 out one worker per section, and an `operator.add` reducer stitches the sections into the final blog.
@@ -159,6 +180,7 @@ out one worker per section, and an `operator.add` reducer stitches the sections 
 | **Vector stores** | Chroma, FAISS |
 | **Tools & search** | Tavily, DuckDuckGo, Alpha Vantage |
 | **Persistence** | PostgreSQL (Docker), in-memory checkpointers & stores |
+| **UI & deployment** | Streamlit, Docker, Hugging Face Spaces |
 | **Data validation** | Pydantic (structured outputs) |
 | **Environment** | Python 3.12, Jupyter, python-dotenv |
 
@@ -225,6 +247,9 @@ python 4.LLM_CHAINS/3.llm_parallel_chain.py
 
 # Notebooks
 jupyter notebook
+
+# YouTube Video Analyzer app
+streamlit run 6.YOUTUBE_CHATBOT/STREAMLIT_UI/app.py
 ```
 
 ---
@@ -238,6 +263,7 @@ LANGCHAIN_MODELS/
 ├── 3.EMBEDDING_MODEL/         # (WIP) Embedding models
 ├── 4.LLM_CHAINS/              # Sequential, parallel & branching chains
 ├── 5.RAG/                     # Loaders, vector DBs, retrievers (+ persisted Chroma store)
+├── 6.YOUTUBE_CHATBOT/         # YouTube video Q&A: notebook + Streamlit app (Hugging Face)
 ├── 7.TOOLS/                   # Custom tools & tool calling
 ├── 8.LangGraph/
 │   ├── 1.langgraph/           # Setup
