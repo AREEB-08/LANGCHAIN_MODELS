@@ -1,0 +1,35 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+new_environment/
+venv/
+env/
+
+# Environment variables / secrets
+.env
+
+# Streamlit secrets (if used)
+.streamlit/secrets.toml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+
+# Jupyter notebooks (optional)
+*.ipynb_checkpoints
+
+# Git
+.git/
+
+# VS Code settings (optional)
+.vscode/
